@@ -1,27 +1,9 @@
-import { CopilotClient, SessionEvent, defineTool } from "@github/copilot-sdk";
+import { CopilotClient, SessionEvent } from "@github/copilot-sdk";
 import { createServer } from "http";
 import { existsSync } from "fs";
 import { readFile } from "fs/promises";
 import { dirname, extname, join } from "path";
 import { fileURLToPath } from "url";
-
-const getWeather = defineTool("get_weather", {
-    description: "Get the current weather for a city",
-    parameters: {
-        type: "object",
-        properties: {
-            city: { type: "string", description: "The city name" },
-        },
-        required: ["city"],
-    },
-    handler: async (args) => {
-        const { city } = args as { city: string };
-        const conditions = ["sunny", "cloudy", "rainy", "partly cloudy"];
-        const temp = Math.floor(Math.random() * 30) + 50;
-        const condition = conditions[Math.floor(Math.random() * conditions.length)];
-        return { city, temperature: `${temp}°F`, condition };
-    },
-});
 
 const client = new CopilotClient();
 await client.start();
@@ -318,81 +300,7 @@ const server = createServer(async (req, res) => {
         return;
     }
 
-    if (url.pathname === "/api/chat") {
-        if (req.method !== "GET") {
-            res.writeHead(405, { "Content-Type": "text/plain; charset=utf-8" });
-            res.end("Method not allowed");
-            return;
-        }
-
-        const prompt = url.searchParams.get("prompt")?.trim();
-        if (!prompt) {
-            res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
-            res.end("Missing prompt");
-            return;
-        }
-
-        res.writeHead(200, {
-            "Content-Type": "text/event-stream",
-            "Cache-Control": "no-cache",
-            Connection: "keep-alive",
-        });
-        res.flushHeaders?.();
-
-        const session = await client.createSession({
-            model: "gpt-4.1",
-            streaming: true,
-            tools: [getWeather],
-        });
-
-        let hasDelta = false;
-        let isClosed = false;
-
-        const unsubscribe = session.on((event: SessionEvent) => {
-            if (event.type === "assistant.message_delta") {
-                hasDelta = true;
-                if (event.data.deltaContent) {
-                    sendSse(res, "delta", { content: event.data.deltaContent });
-                }
-            }
-
-            if (event.type === "assistant.message" && !hasDelta && event.data.content) {
-                sendSse(res, "delta", { content: event.data.content });
-            }
-        });
-
-        const cleanup = async () => {
-            if (isClosed) {
-                return;
-            }
-            isClosed = true;
-            unsubscribe();
-            await session.destroy();
-            res.end();
-        };
-
-        req.on("close", () => {
-            void cleanup();
-        });
-
-        try {
-            await session.sendAndWait({ prompt });
-            if (!isClosed) {
-                sendSse(res, "done", {});
-            }
-        } catch (error) {
-            const message = error instanceof Error ? error.message : "Unknown error";
-            if (!isClosed) {
-                sendSse(res, "error", { message });
-            }
-        } finally {
-            await cleanup();
-        }
-
-        return;
-    }
-
-    const pathname = url.pathname === "/" ? "/index.html" : url.pathname;
+    const pathname = url.pathname === "/" || url.pathname === "/index.html" ? "/multi.html" : url.pathname;
     const safePath = pathname.replace(/\.{2,}/g, "");
     const filePath = join(publicDir, safePath);
     await sendFile(filePath, res);
@@ -400,7 +308,7 @@ const server = createServer(async (req, res) => {
 
 const port = Number(process.env.PORT ?? 5173);
 server.listen(port, () => {
-    console.log(`Weather UI running at http://localhost:${port}`);
+    console.log(`Council of Experts running at http://localhost:${port}`);
 });
 
 const shutdown = async () => {
