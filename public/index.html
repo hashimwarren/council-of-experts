@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Weather Assistant</title>
+        <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+        <div class="app">
+            <header class="header">
+                <div class="badge">Copilot SDK</div>
+                <h1>Weather Assistant</h1>
+                <p>Ask about the weather anywhere. Responses stream in real time.</p>
+                <nav class="nav">
+                    <a href="/multi.html">Multi-Model Conversations</a>
+                </nav>
+            </header>
+
+            <main class="card">
+                <form id="prompt-form" class="form">
+                    <label for="prompt">Your question</label>
+                    <textarea
+                        id="prompt"
+                        name="prompt"
+                        rows="3"
+                        placeholder="What's the weather in Tokyo and Berlin?"
+                        required
+                    ></textarea>
+                    <div class="actions">
+                        <button type="submit" id="send">Ask Copilot</button>
+                        <button type="button" id="clear" class="ghost">Clear</button>
+                        <span id="status" class="status idle">Idle</span>
+                    </div>
+                </form>
+
+                <section class="output">
+                    <div class="output-header">
+                        <span>Assistant</span>
+                        <span id="stream-indicator" class="indicator" aria-hidden="true"></span>
+                    </div>
+                    <pre id="output"></pre>
+                </section>
+
+                <section class="suggestions">
+                    <span>Try:</span>
+                    <button type="button" class="chip" data-prompt="What's the weather in Paris?">Paris</button>
+                    <button type="button" class="chip" data-prompt="Compare the weather in NYC and LA.">NYC vs LA</button>
+                    <button type="button" class="chip" data-prompt="Is it sunny in Singapore today?">Singapore</button>
+                </section>
+            </main>
+        </div>
+
+        <script src="/app.js"></script>
+    </body>
+</html>

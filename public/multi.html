@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Multi-Model Conversations</title>
+        <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+        <div class="app">
+            <header class="header">
+                <div class="badge">Copilot SDK</div>
+                <h1>Multi-Model Conversations</h1>
+                <p>Send one prompt to three independent sessions, then review the GPT-5.2 synthesis.</p>
+                <nav class="nav">
+                    <a href="/index.html">Weather Assistant</a>
+                </nav>
+            </header>
+
+            <main class="card">
+                <form id="prompt-form" class="form">
+                    <label for="prompt">Your prompt</label>
+                    <textarea
+                        id="prompt"
+                        name="prompt"
+                        rows="3"
+                        placeholder="Summarize the latest AI trends in 5 bullet points."
+                        required
+                    ></textarea>
+                    <div class="actions">
+                        <button type="submit" id="send">Send prompt</button>
+                        <button type="button" id="reset" class="ghost">New session</button>
+                        <button type="button" id="clear" class="ghost">Clear</button>
+                        <span id="status" class="status idle">Idle</span>
+                    </div>
+                </form>
+
+                <section class="multi-grid">
+                    <article class="model-card" data-model="gpt-4.1">
+                        <div class="model-header">
+                            <span class="model-title">GPT-4.1</span>
+                            <span id="status-gpt-4-1" class="model-status idle">Idle</span>
+                        </div>
+                        <pre id="output-gpt-4-1" class="model-output"></pre>
+                    </article>
+                    <article class="model-card" data-model="grok">
+                        <div class="model-header">
+                            <span class="model-title">Grok</span>
+                            <span id="status-grok" class="model-status idle">Idle</span>
+                        </div>
+                        <pre id="output-grok" class="model-output"></pre>
+                    </article>
+                    <article class="model-card" data-model="gpt-5-mini">
+                        <div class="model-header">
+                            <span class="model-title">GPT-5 Mini</span>
+                            <span id="status-gpt-5-mini" class="model-status idle">Idle</span>
+                        </div>
+                        <pre id="output-gpt-5-mini" class="model-output"></pre>
+                    </article>
+                    <article class="model-card" data-model="gpt-5.2">
+                        <div class="model-header">
+                            <span class="model-title">GPT-5.2</span>
+                            <span id="status-gpt-5-2" class="model-status idle">Idle</span>
+                        </div>
+                        <pre id="output-gpt-5-2" class="model-output"></pre>
+                    </article>
+                </section>
+            </main>
+        </div>
+
+        <script src="/multi.js"></script>
+    </body>
+</html>
