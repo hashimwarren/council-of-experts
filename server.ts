@@ -300,7 +300,7 @@ const server = createServer(async (req, res) => {
         return;
     }
 
-    const pathname = url.pathname === "/" || url.pathname === "/index.html" ? "/multi.html" : url.pathname;
+    const pathname = url.pathname === "/" ? "/index.html" : url.pathname;
     const safePath = pathname.replace(/\.{2,}/g, "");
     const filePath = join(publicDir, safePath);
     await sendFile(filePath, res);

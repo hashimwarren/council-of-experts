@@ -7,6 +7,7 @@ Council of Experts is a multi-model writing arena built with the GitHub Copilot 
 - **Round 1:** GPT-4.1, Grok, and GPT-5 Mini stream their responses side-by-side.
 - **Round 2:** GPT-5.2 reviews those responses and delivers a final verdict.
 - **Live streaming UI:** Watch every model’s response update in real time.
+- **Single entry point:** `public/index.html` is the only example app.
 
 ## Copilot SDK features used
 
