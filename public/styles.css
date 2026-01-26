@@ -45,36 +45,6 @@ body {
     color: var(--muted);
 }
 
-.nav {
-    margin-top: 16px;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-.nav a {
-    color: var(--primary-dark);
-    text-decoration: none;
-}
-
-.nav a:hover {
-    text-decoration: underline;
-}
-
-.badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(99, 102, 241, 0.12);
-    color: var(--primary-dark);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    font-size: 0.85rem;
-}
 
 .card {
     width: min(760px, 100%);
@@ -223,6 +193,36 @@ pre {
     font-size: 0.9rem;
 }
 
+.arena {
+    display: grid;
+    gap: 18px;
+}
+
+.arena-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.arena-intro h2 {
+    margin: 6px 0 8px;
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+}
+
+.arena-intro p {
+    margin: 0;
+    color: var(--muted);
+}
+
+
+.arena-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .chip {
     background: rgba(15, 23, 42, 0.05);
     color: var(--muted);
@@ -256,16 +256,44 @@ pre {
     min-height: 200px;
 }
 
+.model-card.judge {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(88, 28, 135, 0.45));
+    border-color: rgba(250, 204, 21, 0.35);
+    box-shadow: 0 18px 35px rgba(88, 28, 135, 0.25);
+}
+
 .model-header {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
     font-weight: 600;
 }
 
+.model-meta {
+    display: grid;
+    gap: 4px;
+}
+
 .model-title {
     font-size: 1rem;
+}
+
+.model-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(226, 232, 240, 0.7);
+}
+
+.model-role.verdict {
+    color: #fde68a;
+}
+
+.model-subtitle {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(226, 232, 240, 0.8);
 }
 
 .model-status {
@@ -293,4 +321,10 @@ pre {
     word-break: break-word;
     font-family: "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.9rem;
+}
+
+@media (min-width: 720px) {
+    .model-card.judge {
+        grid-column: 1 / -1;
+    }
 }

@@ -12,6 +12,8 @@ const models = [
     { id: "gpt-5.2", label: "GPT-5.2", domId: "gpt-5-2" },
 ];
 
+const judgeModelId = "gpt-5.2";
+
 const outputByModel = new Map();
 const statusByModel = new Map();
 
@@ -52,6 +54,13 @@ const setModelStatus = (modelId, state, text) => {
     element.className = `model-status ${state}`;
 };
 
+const getIdleStatusText = (modelId) =>
+    modelId === judgeModelId ? "Awaiting acts" : "Warming up";
+const getLoadingStatusText = (modelId) =>
+    modelId === judgeModelId ? "Judging…" : "Performing…";
+const getDoneStatusText = () => "Done";
+const getErrorStatusText = () => "Error";
+
 const setInputsDisabled = (disabled) => {
     input.disabled = disabled;
     sendButton.disabled = disabled;
@@ -72,7 +81,7 @@ const clearOutputs = () => {
         if (output) {
             output.textContent = "";
         }
-        setModelStatus(model.id, "idle", "Idle");
+        setModelStatus(model.id, "idle", getIdleStatusText(model.id));
     });
 };
 
@@ -100,10 +109,10 @@ form.addEventListener("submit", (event) => {
     pending = models.length;
 
     models.forEach((model) => {
-        setModelStatus(model.id, "loading", "Thinking…");
+        setModelStatus(model.id, "loading", getLoadingStatusText(model.id));
     });
 
-    setGlobalStatus("loading", "Thinking…");
+    setGlobalStatus("loading", "Showtime…");
     setInputsDisabled(true);
 
     closeStream();
@@ -123,7 +132,7 @@ form.addEventListener("submit", (event) => {
     stream.addEventListener("model_done", (message) => {
         try {
             const payload = JSON.parse(message.data);
-            setModelStatus(payload.model, "idle", "Done");
+            setModelStatus(payload.model, "idle", getDoneStatusText(payload.model));
         } catch {
             // Ignore malformed payloads
         }
@@ -133,7 +142,7 @@ form.addEventListener("submit", (event) => {
     stream.addEventListener("model_error", (message) => {
         try {
             const payload = JSON.parse(message.data);
-            setModelStatus(payload.model, "error", "Error");
+            setModelStatus(payload.model, "error", getErrorStatusText(payload.model));
             appendOutput(payload.model, `\n[Error] ${payload.message}`);
         } catch {
             // Ignore malformed payloads
@@ -142,13 +151,13 @@ form.addEventListener("submit", (event) => {
     });
 
     stream.addEventListener("done", () => {
-        setGlobalStatus("idle", "Done");
+        setGlobalStatus("idle", "Curtain call");
         setInputsDisabled(false);
         closeStream();
     });
 
     stream.addEventListener("error", () => {
-        setGlobalStatus("error", "Something went wrong");
+        setGlobalStatus("error", "Show stopped");
         setInputsDisabled(false);
         closeStream();
     });
@@ -162,7 +171,7 @@ clearButton.addEventListener("click", () => {
 resetButton.addEventListener("click", () => {
     resetClientId();
     clearOutputs();
-    setGlobalStatus("idle", "New session ready");
+    setGlobalStatus("idle", "Fresh matchup ready");
     input.focus();
 });
 
@@ -172,5 +181,5 @@ input.addEventListener("keydown", (event) => {
     }
 });
 
-setGlobalStatus("idle", "Idle");
+setGlobalStatus("idle", "Arena idle");
 clearOutputs();
